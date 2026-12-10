@@ -10,11 +10,63 @@ def addHistory(action):
     file.write(action + "\n")
     file.close()
 
+def readBookUsageHistory():
+    file = open("history.txt", "r", encoding="utf-8")
+    s = file.readlines()
+    file.close()
+
+    history = []
+    for line in s:
+        line = line.strip()
+        if not line.startswith("bookTaken:"):
+            continue
+        action, book, person = line.split(":", 2)
+        history.append({"book": book, "person": person})
+    return history
+
+def statistics():
+    print("\n1 - Самая популярная книга")
+    print("2 - Самый активный читатель")
+    d = input("Выбери: ")
+    if d == "1":
+        history = readBookUsageHistory()
+        counts = {}
+        best = None
+        best_count = 0
+
+        for h in history:
+            book = h["book"]
+            c = counts.get(book, 0)
+            c += 1
+            counts[book] = c
+            if c > best_count:
+                best_count = c
+                best = book
+
+        print("Самая популярная книга: " + best)
+
+    elif d == "2":
+        history = readBookUsageHistory()
+        counts = {}
+        best = None
+        best_count = 0
+
+        for h in history:
+            person = h["person"]
+            c = counts.get(person, 0)
+            c += 1
+            counts[person] = c
+            if c > best_count:
+                best_count = c
+                best = person
+
+        print("Самый активный читатель: " + best)
 
 while True:
     print("\n1 - Книги")
     print("2 - Читатели")
-    print("3 - Выход")
+    print("3 - Статистика")
+    print("4 - Выход")
     vibor = input("Выбери: ")
 
     if vibor == "1":
@@ -114,4 +166,7 @@ while True:
                     print("Найден: " + i)
 
     elif vibor == "3":
+        statistics()
+
+    elif vibor == "4":
         break
