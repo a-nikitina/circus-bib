@@ -4,6 +4,8 @@ file = open("readers.txt", "a")
 file.close()
 file = open("history.txt", "a")
 file.close()
+file = open("operations.txt", "a")
+file.close()
 
 def addHistory(action):
     file = open("history.txt", "a", encoding="utf-8")
@@ -67,6 +69,8 @@ while True:
     print("2 - Читатели")
     print("3 - Статистика")
     print("4 - Выход")
+    print("5 - Возврат")
+    print("6 - Выдача")
     vibor = input("Выбери: ")
 
     if vibor == "1":
@@ -170,3 +174,89 @@ while True:
 
     elif vibor == "4":
         break
+
+    elif vibor == "5":
+                print("Возврат")
+                reader_name = input("Введите имя читателя:")
+                book_name = input("Введите название книги:")
+                n = reader_name + ";" + book_name
+                
+
+                file = open("operations.txt", "r", encoding="utf-8")
+                ops = file.readlines()
+                file.close()
+
+                return_success = False
+
+                for op in ops:
+                    parts = op.strip().split(";")
+                    if len(parts) == 3:
+                        if parts[0] == reader_name and parts[1] == book_name and parts[2] == "выдана":
+                            return_success = True
+                if return_success:
+                    addHistory("bookReturned:" + n)
+                    file = open("operations.txt", "a", encoding="utf-8")
+                    file.write(reader_name + ";" + book_name + ";возвращена")
+                    file.close()
+                    print("Фунтик: Спасибо! Книга возвращена в библиотеку")
+                    print("Фокус Мокус: Абракадабра! Количество экземпляров обновлено")
+                else:
+                    print("Белладонна: Ошибка! Этот читатель не брал данную книгу") 
+                        
+    elif vibor == "6":
+                    print("Выдача")
+                    reader_name = input("Введите имя читателя: ")
+                    book_name = input("Введите название книги: ")
+                    n = reader_name + ";" + book_name
+                    
+                file = open("readers.txt", "r", encoding="utf-8")
+                readers = file.readlines()
+                file.close()
+    
+                reader_found = False
+                for r in readers:
+                    if reader_name in r:
+                        reader_found = True
+    
+                    if not reader_found:
+                        print("Белладонна: Ошибка! Такого читателя нет в библиотеке.")
+                else:
+                    file = open("operations.txt", "r", encoding="utf-8")
+                    ops = file.readlines()
+                    file.close()
+    
+                    books_count = 0
+                    for op in ops:
+                        parts = op.strip().split(";")
+                        if len(parts) == 3 and parts[0] == reader_name and parts[2] == "выдана":
+                            books_count += 1
+    
+                    if books_count >= 3:
+                        print("Белладонна: Нарушение правил! У читателя уже три книги!")
+                    else:
+                        file = open("books.txt", "r", encoding="utf-8")
+                        books = file.readlines()
+                        file.close()
+    
+                        book_found = False
+                        for b in books:
+                            if book_name in b:
+                book_found = True
+    
+                        if not book_found:
+                            print("Фунтик: Ой, такой книги у нас нет!")
+                        else:
+                            is_taken = False
+                    for op in ops:
+                        parts = op.strip().split(";")
+                        if len(parts) == 3 and parts[1] == book_name and parts[2] == "выдана":
+                            is_taken = True
+    
+                        if is_taken:
+                            print("Белладонна: Нарушение! Эта книга уже у другого читателя!")
+                        else:
+                            file = open("operations.txt", "a", encoding="utf-8")
+                            file.write(reader_name + ";" + book_name + ";выдана")
+                            file.close()
+                            print("Фунтик: Ура! Книга выдана читателю" + reader_name)
+                            ddHistory("bookGiven:" + n)
