@@ -1,0 +1,106 @@
+file = open("books.txt", "a")
+file.close()
+file = open("readers.txt", "a")
+file.close()
+
+while True:
+    print("\n1 - Книги")
+    print("2 - Читатели")
+    print("3 - Выход")
+    vibor = input("Выбери: ")
+
+    if vibor == "1":
+        print("\n1 - Добавить")
+        print("2 - Удалить")
+        print("3 - Поиск и сортировка")
+        d = input("Выбери: ")
+
+        if d == "1":
+            a = input("Название: ")
+            b = input("Автор: ")
+            c = input("Год: ")
+            file = open("books.txt", "a", encoding="utf-8")
+            file.write(a + ";" + b + ";" + c + "\n")
+            file.close()
+            print("Фунтик: Ура! Новая книга появилась!")
+
+        elif d == "2":
+            a = input("Каку книгу удалить: ")
+            file = open("books.txt", "r", encoding="utf-8")
+            s = file.readlines()
+            file.close()
+
+            file = open("books.txt", "w", encoding="utf-8")
+            nashel = False
+            for i in s:
+                if a in i:
+                    nashel = True
+                else:
+                    file.write(i)
+            file.close()
+
+            if nashel == True:
+                print("Удалено")
+            else:
+                print("Белладонна: Нарушение! Нет такой книги!")
+
+        elif d == "3":
+            a = input("Что искать: ")
+            file = open("books.txt", "r", encoding="utf-8")
+            s = file.readlines()
+            file.close()
+
+            s.sort()
+            nashel = False
+            for i in s:
+                if a in i:
+                    print(i)
+                    nashel = True
+            if nashel == False:
+                print("Фокус Мокус: Ничего не найдено.")
+
+    elif vibor == "2":
+        print("\n1 - Добавить")
+        print("2 - Удалить")
+        print("3 - Поиск")
+        d = input("Выбери: ")
+
+        if d == "1":
+            a = input("Имя: ")
+            file = open("readers.txt", "a", encoding="utf-8")
+            file.write(a + "\n")
+            file.close()
+            print("Добавили!")
+
+        elif d == "2":
+            a = input("Кого удалить: ")
+            file = open("readers.txt", "r", encoding="utf-8")
+            s = file.readlines()
+            file.close()
+
+            file = open("readers.txt", "w", encoding="utf-8")
+            nashel = False
+            for i in s:
+                if a in i:
+                    nashel = True
+                else:
+                    file.write(i)
+            file.close()
+
+            if nashel == True:
+                print("Удалено")
+            else:
+                print("Нет такого")
+
+        elif d == "3":
+            a = input("Кого искать: ")
+            file = open("readers.txt", "r", encoding="utf-8")
+            s = file.readlines()
+            file.close()
+
+            for i in s:
+                if a in i:
+                    print("Найден: " + i)
+
+    elif vibor == "3":
+        break
