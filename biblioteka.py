@@ -2,6 +2,14 @@ file = open("books.txt", "a")
 file.close()
 file = open("readers.txt", "a")
 file.close()
+file = open("history.txt", "a")
+file.close()
+
+def addHistory(action):
+    file = open("history.txt", "a", encoding="utf-8")
+    file.write(action + "\n")
+    file.close()
+
 
 while True:
     print("\n1 - Книги")
@@ -20,12 +28,14 @@ while True:
             b = input("Автор: ")
             c = input("Год: ")
             file = open("books.txt", "a", encoding="utf-8")
-            file.write(a + ";" + b + ";" + c + "\n")
+            n = a + ";" + b + ";" + c
+            file.write(n + "\n")
             file.close()
+            addHistory("bookAdded:" + n)
             print("Фунтик: Ура! Новая книга появилась!")
 
         elif d == "2":
-            a = input("Каку книгу удалить: ")
+            a = input("Какую книгу удалить: ")
             file = open("books.txt", "r", encoding="utf-8")
             s = file.readlines()
             file.close()
@@ -34,6 +44,7 @@ while True:
             nashel = False
             for i in s:
                 if a in i:
+                    addHistory("bookDeleted:" + i.strip())
                     nashel = True
                 else:
                     file.write(i)
